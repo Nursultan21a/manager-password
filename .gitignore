@@ -1,0 +1,11 @@
+target/
+*.class
+.env
+.env.*
+*.cvault*
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+.DS_Store
