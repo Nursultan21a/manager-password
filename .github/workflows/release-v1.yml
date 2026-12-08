@@ -1,0 +1,53 @@
+name: Publish CipherVault v1.0
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ciphervault-v1-release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn --batch-mode clean verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ciphervault-v1
+          path: target/ciphervault-1.0.jar
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ciphervault-v1
+      - name: Publish the verified jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create v1.0 ciphervault-1.0.jar \
+            --target "$GITHUB_SHA" --title "CipherVault v1.0" \
+            --notes "Java 17 console vault with PBKDF2-HMAC-SHA256, AES-GCM and a password analyzer. Run from a terminal: java -jar ciphervault-1.0.jar"
