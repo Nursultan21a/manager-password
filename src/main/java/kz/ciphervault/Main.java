@@ -2,6 +2,7 @@ package kz.ciphervault;
 
 import java.io.Console;
 import java.io.IOException;
+import java.nio.CharBuffer;
 import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.util.Arrays;
@@ -49,7 +50,7 @@ public final class Main {
                 console.printf("Vault unlocked.%n");
                 return vault;
             }
-            if (password.length < 12 || analyzer.checkStrength(java.nio.CharBuffer.wrap(password)) < 3) {
+            if (password.length < 12 || analyzer.checkStrength(CharBuffer.wrap(password)) < 3) {
                 throw new IOException("Choose a master password of at least 12 characters rated strong.");
             }
             char[] confirmation = readPassword("Repeat master password: ");
@@ -76,13 +77,13 @@ public final class Main {
             if (choice == null || choice.strip().equals("0")) return;
             try {
                 switch (choice.strip()) {
-                    case "1" -> vault = addEntry(vault);
+                    case "1" -> addEntry(vault);
                     case "2" -> listEntries(vault.entries());
                     case "3" -> viewEntry(vault.entries());
                     case "4" -> {
                         char[] password = readPassword("Password to analyze: ");
                         try {
-                            showAnalysis(java.nio.CharBuffer.wrap(password), vault.entries());
+                            showAnalysis(CharBuffer.wrap(password), vault.entries());
                         } finally {
                             Arrays.fill(password, '\0');
                         }
@@ -96,7 +97,7 @@ public final class Main {
         }
     }
 
-    private Vault addEntry(Vault vault) throws IOException, GeneralSecurityException {
+    private void addEntry(Vault vault) throws IOException, GeneralSecurityException {
         String site = readLine("Site: ");
         String login = readLine("Login: ");
         char[] entered = readPassword("Password (empty to generate): ");
@@ -105,9 +106,8 @@ public final class Main {
             String note = readLine("Note (optional): ");
             VaultEntry entry = new VaultEntry(site, login, password, note);
             showAnalysis(password, vault.entries());
-            Vault updated = vault.add(entry);
+            vault.add(entry);
             console.printf("Entry saved to encrypted vault.%n");
-            return updated;
         } finally {
             Arrays.fill(entered, '\0');
         }

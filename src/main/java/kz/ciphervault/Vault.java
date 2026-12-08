@@ -29,7 +29,7 @@ final class Vault {
         this.storage = storage;
         this.header = header;
         this.key = key;
-        this.entries = entries;
+        this.entries = new ArrayList<>(entries);
     }
 
     static Vault create(VaultStorage storage, char[] password)
@@ -68,14 +68,14 @@ final class Vault {
         return List.copyOf(entries);
     }
 
-    Vault add(VaultEntry entry) throws IOException, GeneralSecurityException {
+    void add(VaultEntry entry) throws IOException, GeneralSecurityException {
         if (entries.size() == MAX_ENTRIES) {
             throw new IOException("Vault entry limit reached.");
         }
         List<VaultEntry> updated = new ArrayList<>(entries);
         updated.add(entry);
         save(updated);
-        return new Vault(storage, header, key, updated);
+        entries.add(entry);
     }
 
     private void save(List<VaultEntry> currentEntries) throws IOException, GeneralSecurityException {
