@@ -9,3 +9,6 @@ target/
 *.jks
 *.keystore
 .DS_Store
+
+.idea/
+/out/

@@ -1,0 +1,24 @@
+@startuml
+title CipherVault — Жазбаны шифрлап сақтау
+skinparam shadowing false
+hide footbox
+
+actor "Пайдаланушы" as User
+participant Main
+participant Vault
+participant CryptoService as Crypto
+participant VaultStorage as Storage
+
+note over Main, Vault
+  Қойма әлдеқашан ашылған.
+  AES кілті негізгі парольден PBKDF2 арқылы алынған.
+end note
+User -> Main : 1. Сайт, логин, пароль, жазба енгізеді
+Main -> Vault : add(entry)
+Vault -> Crypto : encrypt(data, key, header)
+Crypto --> Vault : Жаңа IV, шифрланған дерек, GCM тегі
+Vault -> Storage : save(шифрланған файл байттары)
+Storage --> Vault : Сақталды
+Vault --> Main : Жазба тізімге қосылды
+Main --> User : Entry saved to encrypted vault.
+@enduml

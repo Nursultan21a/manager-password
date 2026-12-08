@@ -2,6 +2,18 @@
 
 CipherVault — сайт, логин, пароль және жеке жазбаларды жергілікті шифрланған файлда сақтайтын Java консольдік бағдарлама. Негізгі парольден PBKDF2 арқылы AES кілті алынады. Әр сақтау кезінде жазбалар AES-GCM арқылы шифрланады.
 
+## Репозиторий құрылымы
+
+| Жол | Мазмұны |
+| --- | --- |
+| [`docs/research.md`](docs/research.md) | Зерттеу жұмысы |
+| [`docs/uml/`](docs/uml/) | Үш UML диаграммасы, өңделетін PlantUML файлдары және бастапқы материалдар |
+| [`src/main/java/`](src/main/java/) | Java бастапқы коды |
+| [`src/test/java/`](src/test/java/) | JUnit 5 тесттері |
+| [`data/sample-entry.json`](data/sample-entry.json) | Қорғауға арналған ойдан шығарылған дерек. Оны бағдарламаға мәзір арқылы енгізуге болады. |
+| [`pom.xml`](pom.xml) | Maven конфигурациясы |
+| [`.gitignore`](.gitignore) | Құрастыру нәтижелері мен жергілікті құпия файлдарды Git-тен шығару ережелері |
+
 ## VS Code-та іске қосу
 
 1. JDK 17 немесе одан жаңа нұсқаны және Maven 3.9+ орнатыңыз. Терминалда `java -version` және `mvn -v` деп тексеріңіз.
@@ -37,6 +49,8 @@ java -jar target/ciphervault-1.0.jar demo.cvault
 ![CipherVault консольдегі жұмыс нәтижесі](docs/console-screenshot.png)
 
 ## UML және шифрлау
+
+[Қолдану сценарийлері](docs/uml/use-case.png) · [Кластар](docs/uml/class.png) · [Жазбаны сақтау реті](docs/uml/sequence.png)
 
 | Класс | Міндеті |
 | --- | --- |

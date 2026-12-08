@@ -1,0 +1,21 @@
+@startuml
+title CipherVault — Қолдану сценарийлері
+left to right direction
+skinparam shadowing false
+
+actor "Пайдаланушы" as User
+rectangle CipherVault {
+  usecase "Шифрланған қойма жасау\nнемесе ашу" as Open
+  usecase "Жазба қосу" as Add
+  usecase "Жазбалар тізімін көру" as List
+  usecase "Жазбаны ашу" as View
+  usecase "Парольді бағалау және\nқайталануын тексеру" as Analyze
+  usecase "Кездейсоқ пароль жасау" as Generate
+}
+User --> Open
+User --> Add
+User --> List
+User --> View
+User --> Analyze
+User --> Generate
+@enduml
