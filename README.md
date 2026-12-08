@@ -1,18 +1,21 @@
-# CipherVault
+# CipherVault · 09-нұсқа
 
 CipherVault — сайт, логин, пароль және жеке жазбаларды жергілікті шифрланған файлда сақтайтын Java консольдік бағдарлама. Негізгі парольден PBKDF2 арқылы AES кілті алынады. Әр сақтау кезінде жазбалар AES-GCM арқылы шифрланады.
 
 ## Репозиторий құрылымы
 
-| Жол | Мазмұны |
+| Файл немесе бума | Ішінде не бар |
 | --- | --- |
+| `README.md` | Жоба сипаттамасы, іске қосу нұсқаулығы және қорғау жоспары |
 | [`docs/research.md`](docs/research.md) | Зерттеу жұмысы |
-| [`docs/uml/`](docs/uml/) | Үш UML диаграммасы, өңделетін PlantUML файлдары және бастапқы материалдар |
-| [`src/main/java/`](src/main/java/) | Java бастапқы коды |
-| [`src/test/java/`](src/test/java/) | JUnit 5 тесттері |
-| [`data/sample-entry.json`](data/sample-entry.json) | Қорғауға арналған ойдан шығарылған дерек. Оны бағдарламаға мәзір арқылы енгізуге болады. |
+| [`docs/uml/`](docs/uml/) | [Қолдану сценарийлері](docs/uml/use-case.png), [кластар](docs/uml/class.png), [әрекеттер реті](docs/uml/sequence.png) және [өңделетін PlantUML файлдары](docs/uml/source/) |
+| [`src/main/java/`](src/main/java/) | Java коды. Бағдарлама [`Main.java`](src/main/java/kz/ciphervault/Main.java) файлынан басталады. |
+| [`src/test/java/`](src/test/java/) | 16 JUnit 5 тесті |
+| [`data/`](data/) | [Демо жазбаға арналған JSON](data/sample-entry.json) |
 | [`pom.xml`](pom.xml) | Maven конфигурациясы |
-| [`.gitignore`](.gitignore) | Құрастыру нәтижелері мен жергілікті құпия файлдарды Git-тен шығару ережелері |
+| [`.gitignore`](.gitignore) | Git-ке түспейтін файлдардың тізімі |
+
+[Терминал нәтижесінің скриншотында](docs/console-screenshot.png) парольді бағалау және жазбаны қайта ашу көрсетілген.
 
 ## VS Code-та іске қосу
 
@@ -49,8 +52,6 @@ java -jar target/ciphervault-1.0.jar demo.cvault
 ![CipherVault консольдегі жұмыс нәтижесі](docs/console-screenshot.png)
 
 ## UML және шифрлау
-
-[Қолдану сценарийлері](docs/uml/use-case.png) · [Кластар](docs/uml/class.png) · [Жазбаны сақтау реті](docs/uml/sequence.png)
 
 | Класс | Міндеті |
 | --- | --- |
