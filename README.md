@@ -6,7 +6,7 @@
 
 1. IntelliJ IDEA-да `pom.xml` тұрған папканы ашыңыз.
 2. Жобаға JDK 17 немесе жаңасын таңдаңыз. Maven жүктелуі аяқталсын.
-3. `src/main/java/kz/ciphervault/Main.java` файлын ашып, жасыл **Run** басыңыз. `WebApp.java` да сол серверді іске қосады; екеуін қатар іске қоспаңыз.
+3. `src/main/java/kz/ciphervault/Main.java` файлын ашып, жасыл **Run** басыңыз.
 4. Браузерде http://localhost:8080 ашыңыз. Бағдарлама қосылып тұруы керек.
 5. Бірінші кіруде кемінде 12 таңбалы жаңа негізгі пароль таңдаңыз. Кейін сол пароль қолданылады.
 
@@ -25,22 +25,25 @@ java -jar target/ciphervault-1.0.jar
 
 **Шығу** сервердегі сессияны жояды. 15 минут серверге сұраныс болмаса, сессияның мерзімі бітеді. Бір қоймаға бір белсенді сессия беріледі. Басқа терезеден қайта кіру алдыңғы сессияны жарамсыз етеді.
 
-## 3. Класстарды осы ретпен оқыңыз
+## 3. Бұрынғы UML бойынша класстардың реті
 
-| Реті | Класс | Міндеті |
+| Реті | Класс | UML-дегі міндеті және кодтағы әдістері |
 |---|---|---|
-| 1 | [Main](src/main/java/kz/ciphervault/Main.java) | Веб-серверді іске қосады, консоль мәзірі жоқ |
-| 2 | [WebApp](src/main/java/kz/ciphervault/WebApp.java) | Кіру, шығу және HTTP сұраныстарын басқарады |
-| 3 | [VaultEntry](src/main/java/kz/ciphervault/VaultEntry.java) | Бір аккаунт: сайт, логин, пароль, ескерту |
-| 4 | [PasswordAnalyzer](src/main/java/kz/ciphervault/PasswordAnalyzer.java) | Күшін бағалау, қайталануын тексеру, генерация |
-| 5 | [Vault](src/main/java/kz/ciphervault/Vault.java) | Жазбаларды қосу, өшіру, файл форматын құрастыру |
-| 6 | [KeyDerivation](src/main/java/kz/ciphervault/KeyDerivation.java) | Негізгі парольден PBKDF2-HMAC-SHA256 арқылы AES кілтін алу |
-| 7 | [CryptoService](src/main/java/kz/ciphervault/CryptoService.java) | AES-256-GCM арқылы шифрлау және ашу |
-| 8 | [VaultStorage](src/main/java/kz/ciphervault/VaultStorage.java) | Шифрланған файлды оқу, қауіпсіз ауыстыру және файлды құлыптау |
+| 1 | [Main](src/main/java/kz/ciphervault/Main.java) | `main(args)` — серверді іске қосу; `showMenu(vault)` — беттегі жазбалар тізіміне дерек беру; кіру, шығу, сұраныстарды басқару |
+| 2 | [Vault](src/main/java/kz/ciphervault/Vault.java) | `create`, `open`, `add` — қойма жасау, ашу, жазба қосу; веб-нұсқада `remove` де бар |
+| 3 | [VaultEntry](src/main/java/kz/ciphervault/VaultEntry.java) | `siteName`, `login`, `password`, `note` — бір аккаунт деректері |
+| 4 | [KeyDerivation](src/main/java/kz/ciphervault/KeyDerivation.java) | `generateSalt`, `deriveKey` — salt және PBKDF2 кілтін жасау |
+| 5 | [CryptoService](src/main/java/kz/ciphervault/CryptoService.java) | `encrypt`, `decrypt` — AES-GCM арқылы шифрлау және ашу |
+| 6 | [VaultStorage](src/main/java/kz/ciphervault/VaultStorage.java) | `load`, `save` — шифрланған файлды оқу және сақтау |
+| 7 | [PasswordAnalyzer](src/main/java/kz/ciphervault/PasswordAnalyzer.java) | `checkStrength`, `checkDuplicate`, `generatePassword` — бағалау, қайталануды тексеру және генерация |
+
+Негізгі Java файлдарының саны — **7**. GitHub файлдарды әліпби ретімен көрсетеді; осы кесте UML бойынша оқу ретін береді. Бөлек `WebApp` класы қажет емес: веб-басқару `Main` ішінде.
+
+Бұрынғы [класс](docs/uml/class.png), [әрекеттер реті](docs/uml/sequence.png) және [қолдану сценарийлері](docs/uml/use-case.png) диаграммалары өзгеріссіз қалдырылған. UML-дегі негізгі байланыстар сақталған: `Main → Vault → CryptoService / VaultStorage`, `Vault → KeyDerivation`, `Vault → VaultEntry`, `Main → PasswordAnalyzer`. Қазіргі интерфейс — браузерлік; диаграммадағы `showMenu(vault)` әдісі жазбалар тізімінің JSON дерегін береді. Өшіру, сессия және HTTP өңдеу — веб-нұсқаның қосымша әдістері.
 
 Бет коды бөлек орналасқан: [index.html](src/main/resources/web/index.html), [style.css](src/main/resources/web/style.css), [app.js](src/main/resources/web/app.js). Java файлында ұзын HTML мәтіні жоқ.
 
-**Сақтау реті:** браузер → WebApp → Vault → CryptoService → VaultStorage. PBKDF2 кілті қойманы ашқанда жасалады, әр сақтау кезінде жаңа IV қолданылады.
+**Сақтау реті:** браузер → Main → Vault → CryptoService → VaultStorage. PBKDF2 кілті қойманы ашқанда жасалады, әр сақтау кезінде жаңа IV қолданылады.
 
 ## 4. Пароль күшін тексеру
 
@@ -77,9 +80,9 @@ Unit-тест — бір әдістің не класстың күтілген �
 | KeyDerivationTest | Бірдей кірістен бірдей кілт, әртүрлі salt-тан әртүрлі кілт |
 | PasswordAnalyzerTest | Әлсіз/күшті пароль, қайталану, генератор |
 | VaultTest | Сақтау, қайта ашу, қате пароль, файл құлпы, өшіру |
-| WebAppTest | Веб-кіру, қосу/өшіру, шығудан кейін қолжетімсіздік және HTTP сұраныстар |
+| MainTest | Веб-кіру, қосу/өшіру, шығудан кейін қолжетімсіздік және HTTP сұраныстар |
 
-Алғашқы үш класс — unit-тесттер; VaultTest және WebAppTest бірнеше бөліктің байланысын тексеретін интеграциялық тесттер.
+Алғашқы үш класс — unit-тесттер; VaultTest және MainTest бірнеше бөліктің байланысын тексеретін интеграциялық тесттер.
 
 Іске қосу: IntelliJ-де тест папкасына оң жақ батырма → **Run Tests**, немесе `mvn test`. Толық жинақ: `mvn clean verify`. GitHub Actions та тесттерді Linux және Windows-та іске қосады.
 
@@ -87,7 +90,7 @@ Unit-тест — бір әдістің не класстың күтілген �
 
 «CipherVault — Java сервері мен браузерлік интерфейсі бар жергілікті пароль менеджері. Негізгі парольден PBKDF2 кілт жасайды. Жазбалар AES-GCM арқылы шифрланып, файлға сақталады. Әр класстың жеке міндеті бар. JUnit тесттері шифрлау, пароль бағалау, сақтау және веб-әрекеттердің дұрыс орындалуын тексереді».
 
-Бұл — бір компьютерге арналған оқу жобасы; интернетке жариялауға бейімделмеген. Бұрынғы зерттеу және бастапқы UML материалдары `docs/` ішінде сақталған; жаңартылған класс пен әрекет сызбалары — [docs/uml/source/](docs/uml/source/).
+Бұл — бір компьютерге арналған оқу жобасы; интернетке жариялауға бейімделмеген. Зерттеу мен бұрынғы UML материалдары `docs/` ішінде сақталған; диаграммалардың бастапқы файлдары — [docs/uml/source/](docs/uml/source/).
 
 Лицензия: [Apache License 2.0](LICENSE).
 

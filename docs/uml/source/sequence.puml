@@ -1,17 +1,24 @@
 @startuml
-actor Student
-participant Browser
-participant WebApp
+title CipherVault — Жазбаны шифрлап сақтау
+skinparam shadowing false
+hide footbox
+
+actor "Пайдаланушы" as User
+participant Main
 participant Vault
-participant CryptoService
-participant VaultStorage
-Student -> Browser : Fill entry and Save
-Browser -> WebApp : POST /api/entries
-WebApp -> Vault : add(entry)
-Vault -> CryptoService : encrypt(data, key, header)
-CryptoService --> Vault : IV + ciphertext + tag
-Vault -> VaultStorage : save(encrypted file)
-VaultStorage --> WebApp : success
-WebApp --> Browser : OK
-Browser --> Student : Saved
+participant CryptoService as Crypto
+participant VaultStorage as Storage
+
+note over Main, Vault
+  Қойма әлдеқашан ашылған.
+  AES кілті негізгі парольден PBKDF2 арқылы алынған.
+end note
+User -> Main : 1. Сайт, логин, пароль, жазба енгізеді
+Main -> Vault : add(entry)
+Vault -> Crypto : encrypt(data, key, header)
+Crypto --> Vault : Жаңа IV, шифрланған дерек, GCM тегі
+Vault -> Storage : save(шифрланған файл байттары)
+Storage --> Vault : Сақталды
+Vault --> Main : Жазба тізімге қосылды
+Main --> User : Entry saved to encrypted vault.
 @enduml

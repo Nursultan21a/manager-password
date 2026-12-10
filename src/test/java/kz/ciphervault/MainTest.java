@@ -14,13 +14,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /** Веб-интерфейстің сервермен байланысын тексереді (интеграциялық тесттер). */
-class WebAppTest {
+class MainTest {
     @TempDir Path directory;
-    private WebApp app;
+    private Main app;
     private final HttpClient client = HttpClient.newHttpClient();
     private String cookie = "";
 
-    @BeforeEach void start() throws Exception { app = new WebApp(directory.resolve("test.cvault"), 0); }
+    @BeforeEach void start() throws Exception { app = new Main(directory.resolve("test.cvault"), 0); }
     @AfterEach void stop() throws Exception { app.close(); }
 
     private HttpResponse<String> request(String method, String path, String body, boolean header) throws Exception {
