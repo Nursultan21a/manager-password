@@ -1,13 +1,10 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "java",
-            "name": "CipherVault",
-            "request": "launch",
-            "mainClass": "kz.ciphervault.Main",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [{
+    "type": "java",
+    "name": "CipherVault Web",
+    "request": "launch",
+    "mainClass": "kz.ciphervault.Main",
+    "cwd": "${workspaceFolder}"
+  }]
 }

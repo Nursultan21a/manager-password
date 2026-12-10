@@ -78,6 +78,13 @@ final class Vault {
         entries.add(entry);
     }
 
+    void remove(int index) throws IOException, GeneralSecurityException {
+        List<VaultEntry> updated = new ArrayList<>(entries);
+        updated.remove(index);
+        save(updated);
+        entries.remove(index);
+    }
+
     private void save(List<VaultEntry> currentEntries) throws IOException, GeneralSecurityException {
         byte[] plaintext = encode(currentEntries);
         try {
@@ -137,3 +144,4 @@ final class Vault {
         return new String(input.readNBytes(length), StandardCharsets.UTF_8);
     }
 }
+

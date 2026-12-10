@@ -1,47 +1,18 @@
 @startuml
-title CipherVault — Кластар диаграммасы
-skinparam shadowing false
-skinparam classAttributeIconSize 0
-
-class Main {
-  main(args: String[])
-  showMenu(vault: Vault)
-}
-class Vault {
-  create(storage, password): Vault
-  open(storage, password): Vault
-  add(entry: VaultEntry)
-}
-class VaultEntry <<record>> {
-  siteName: String
-  login: String
-  password: String
-  note: String
-}
-class KeyDerivation {
-  generateSalt(): byte[]
-  deriveKey(password, salt): SecretKey
-}
-class CryptoService {
-  encrypt(data, key, header): byte[]
-  decrypt(data, key, header): byte[]
-}
-class VaultStorage {
-  load(): byte[]
-  save(bytes: byte[])
-}
-class PasswordAnalyzer {
-  checkStrength(password): int
-  checkDuplicate(password, entries): boolean
-  generatePassword(): String
-}
-
-Main --> PasswordAnalyzer
-Main --> Vault
-Main ..> VaultStorage : opens
-Vault "1" o-- "0..*" VaultEntry
+class Main
+class WebApp
+class VaultEntry
+class PasswordAnalyzer
+class Vault
+class KeyDerivation
+class CryptoService
+class VaultStorage
+Main --> WebApp : starts
+WebApp --> PasswordAnalyzer
+WebApp --> Vault
+WebApp --> VaultStorage
+Vault o-- VaultEntry
+Vault --> KeyDerivation
 Vault --> CryptoService
 Vault --> VaultStorage
-Vault ..> KeyDerivation
-PasswordAnalyzer ..> VaultEntry : compares
 @enduml

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CipherVault</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><span class="logo">🔐</span> CipherVault</header>
+  <section id="loginScreen" class="card login">
+    <h1>Қойманы ашу</h1>
+    <p class="muted">Бірінші рет кірсеңіз, жаңа негізгі пароль орнатылады. Кемінде 12 таңба қолданыңыз.</p>
+    <form id="unlockForm">
+      <label for="master">Негізгі пароль</label>
+      <input id="master" type="password" autocomplete="current-password" required>
+      <button id="unlockButton">Кіру</button>
+    </form>
+    <p id="loginMessage" class="message" role="status"></p>
+  </section>
+  <main id="app" hidden>
+    <div class="top">
+      <div><h1>Менің парольдерім</h1><p class="muted">Мәліметтер компьютерде шифрланып сақталады</p></div>
+      <button id="logout" class="secondary" type="button">Шығу</button>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>Жаңа жазба</h2>
+        <form id="entryForm" autocomplete="off">
+          <label for="site">Сайт</label><input id="site" placeholder="example.com" required maxlength="1000">
+          <label for="loginName">Логин</label><input id="loginName" placeholder="Пайдаланушы аты" required maxlength="1000">
+          <label for="password">Пароль</label>
+          <div class="row"><input id="password" placeholder="Пароль енгізіңіз" required maxlength="1000"><button id="generate" type="button" class="secondary">Генерация</button></div>
+          <label for="note">Ескерту</label><textarea id="note" placeholder="Міндетті емес" maxlength="4000"></textarea>
+          <button id="saveButton">Сақтау</button>
+        </form>
+        <p id="saveMessage" class="message" role="status"></p>
+      </section>
+      <section class="card">
+        <h2>Қауіпсіздік</h2>
+        <p class="muted">Ұзын әрі әр аккаунтқа бөлек пароль қолданыңыз.</p>
+        <p id="strength" class="pill" aria-live="polite">Пароль енгізіңіз</p>
+        <p id="duplicate" class="message"></p>
+        <h3>Мүмкіндіктер</h3>
+        <ul><li>AES-256-GCM шифрлау</li><li>PBKDF2 арқылы кілт жасау</li><li>20 таңбалы пароль генераторы</li><li>15 минут әрекетсіздіктен кейін бұғаттау</li></ul>
+      </section>
+    </div>
+    <section class="card saved">
+      <h2>Сақталған жазбалар <span id="count" class="muted"></span></h2>
+      <p id="listMessage" class="message" role="status"></p>
+      <div id="entries"></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

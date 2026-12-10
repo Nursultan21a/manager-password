@@ -75,4 +75,22 @@ class VaultTest {
             assertFalse(storage.exists());
         }
     }
+
+    @Test
+    void deletionPersistsAfterReopening() throws Exception {
+        Path path = directory.resolve("delete.cvault");
+        try (VaultStorage storage = new VaultStorage(path)) {
+            Vault vault = Vault.create(storage, password);
+            vault.add(new VaultEntry("first.test", "student", "First!Pass", ""));
+            vault.add(new VaultEntry("second.test", "student", "Second!Pass", ""));
+            vault.remove(0);
+            assertThrows(IndexOutOfBoundsException.class, () -> vault.remove(-1));
+        }
+        try (VaultStorage storage = new VaultStorage(path)) {
+            List<VaultEntry> entries = Vault.open(storage, password).entries();
+            assertEquals(1, entries.size());
+            assertEquals("second.test", entries.get(0).siteName());
+        }
+    }
 }
+
